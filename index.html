@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>temuyol: Azərbaycanın mağazaları bir səbətdə</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst Elan Zolağı -->
+  <div class="top-promo-bar">
+    <div class="container top-promo-inner">
+      <div class="promo-left">
+        <span class="pulse-dot"></span>
+        <span>Satış və çatdırılma <strong>yalnız Azərbaycan daxilində</strong> · 60 ₼-dən yuxarı <strong>TEMUYOL50</strong> ilə 50 ₼ endirim</span>
+      </div>
+      <div class="promo-right">
+        <span id="topFlashTimer">Şok endirim bitir: 03:42:19</span>
+        <span>·</span>
+        <button type="button" class="link-btn" id="openOrdersTopBtn">Sifarişlərim &amp; Kuryer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Əsas Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <!-- Loqo -->
+      <a href="#" class="brand-logo" id="logoResetBtn" aria-label="temuyol ana səhifə">
+        <div class="logo-card">
+          <div class="logo-strip logo-strip-top">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-2 4 4 6-3 8H9l-3-8 4-6-2-4z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h11l3-5-2-1-2 3H8l-1-4H4l1 7zm11 2a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-8 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16v2H4v-2zm2-2l6-9 2 1-3 6h9v2H6z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0110 0v1h3v14H4V7h3zm2 0h6V6a3 3 0 00-6 0v1zm0 4a3 3 0 006 0"/></svg>
+          </div>
+          <div class="logo-wordmark">temuyol</div>
+          <div class="logo-strip logo-strip-bottom">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-2 4 4 6-3 8H9l-3-8 4-6-2-4z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h11l3-5-2-1-2 3H8l-1-4H4l1 7zm11 2a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-8 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16v2H4v-2zm2-2l6-9 2 1-3 6h9v2H6z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0110 0v1h3v14H4V7h3zm2 0h6V6a3 3 0 00-6 0v1zm0 4a3 3 0 006 0"/></svg>
+          </div>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-tagline">Azərbaycan bazarı</span>
+          <span class="brand-count">Yerli mağazalar</span>
+        </div>
+      </a>
+
+      <!-- Axtarış Çubuğu -->
+      <form class="search-box" id="searchForm">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Məhsul axtar: simsiz qulaqlıq, krossovka, it yatağı..."
+          autocomplete="off"
+        />
+        <button type="button" class="clear-search-btn" id="clearSearchBtn" title="Axtarışı təmizlə" aria-label="Axtarışı təmizlə">✕</button>
+        <button type="submit" class="search-submit-btn">Axtar</button>
+      </form>
+
+      <!-- Sağ Hərəkət Düymələri -->
+      <div class="header-actions">
+        <button type="button" class="header-action-btn" data-open-reg="buyer">
+          <span class="action-icon">👤</span>
+          <span class="action-text">
+            <small>Alıcı</small>
+            <strong id="headerRegDisplay">Qeydiyyat</strong>
+          </span>
+        </button>
+
+        <button type="button" class="header-action-btn" data-open-shop>
+          <span class="action-icon">🏪</span>
+          <span class="action-text">
+            <small>Satıcı</small>
+            <strong id="shopHeaderLabel">Mağaza aç</strong>
+          </span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="openOrdersBtn">
+          <span class="action-icon">📦</span>
+          <span class="action-text">
+            <small>İzləmə</small>
+            <strong>Sifarişlər (<span id="ordersCountBadge">1</span>)</strong>
+          </span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="openFavoritesBtn">
+          <span class="action-icon">♡</span>
+          <span class="action-text">
+            <small>Saxlananlar</small>
+            <strong>Sevimli (<span id="favCountBadge">0</span>)</strong>
+          </span>
+        </button>
+
+        <button type="button" class="header-action-btn cart-btn" id="openCartBtn">
+          <span class="action-icon">🛒</span>
+          <span class="action-text">
+            <small>Səbətim</small>
+            <strong><span id="cartTotalHeader">0.00</span> ₼ (<span id="cartCountBadge">0</span>)</strong>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kateqoriya Bar -->
+    <nav class="category-bar" aria-label="Kateqoriyalar">
+      <div class="container category-pills" id="categoryPills"></div>
+    </nav>
+  </header>
+
+  <!-- Əsas Məzmun -->
+  <main class="container main-content">
+    <!-- Giriş -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Azərbaycanın mağazaları bir səbətdə</h1>
+        <p>
+          Bakıdan Lənkərana, Gəncədən Şəkiyə yerli mağazalardan al. Bağlaman ünvanına ən uyğun poçta və ya
+          birbaşa qapına gəlir.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-hero-dark" id="jumpCatalogBtn">Alış-verişə başla</button>
+          <button type="button" class="btn btn-hero-line" data-open-shop data-shop-label>Mağaza aç</button>
+        </div>
+      </div>
+      <div class="hero-showcase" id="heroShowcase"></div>
+      <div class="carpet-band" aria-hidden="true"></div>
+    </section>
+
+    <section class="gate-row" aria-label="Qeydiyyat">
+      <article class="gate-card">
+        <div>
+          <h2>Alıcısan?</h2>
+          <p>Ünvanını, poçtunu və kartını bir dəfə yaz, sonrakı sifarişlər hazır gəlsin.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-reg="buyer">Qeydiyyatdan keç</button>
+      </article>
+      <article class="gate-card gate-card-dark">
+        <div>
+          <h2>Mağazan var?</h2>
+          <p>VÖEN ilə qeydiyyatdan keç, məhsulunu şəkli ilə yüklə, bütün ölkəyə sat.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-shop data-shop-label>Mağaza aç</button>
+      </article>
+      <article class="gate-card">
+        <div>
+          <h2>Sifarişin hardadır?</h2>
+          <p>Kuryerə veriləndən təhvil alınana qədər hər addımı izlə.</p>
+        </div>
+        <button type="button" class="btn btn-dark" id="openOrdersHeroBtn">Sifarişi izlə</button>
+      </article>
+    </section>
+
+    <!-- Saatlıq Şok Endirimlər -->
+    <section class="flash-section" id="flashSection">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">🔥 ŞOK ENDİRİMLƏR</span>
+          <h2>Saatlıq Seçilmiş Təkliflər</h2>
+        </div>
+        <div class="flash-timer-pill" id="flashCountdownBox">03:42:19</div>
+      </div>
+      <div class="flash-grid" id="flashDealsGrid"></div>
+    </section>
+
+    <!-- Ağıllı axtarış: adi sözlə məhsul tapır -->
+    <section class="wish-section" id="wishSection">
+      <div class="section-head">
+        <div>
+          <h2>Nə axtarırsan? Öz sözünlə yaz</h2>
+        </div>
+        <button type="button" class="btn btn-settings btn-sm" id="openImageSettingsBtn">🖼️ Şəkil ayarları</button>
+      </div>
+      <form class="wish-form" id="wishForm">
+        <input type="text" id="wishInput" maxlength="120" aria-label="Axtarılan məhsul" placeholder="Məs: 100 manata qədər qırmızı keds, itə yataq, nauşnik" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Məhsul tap</button>
+        <button type="button" class="btn btn-dark" id="wishAiBtn">✨ AI ilə çək</button>
+      </form>
+      <p class="wish-status" id="wishStatus" aria-live="polite"></p>
+      <div class="wish-results" id="wishResults"></div>
+    </section>
+
+    <!-- Kataloq və Filtrlər -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="catalog-topbar">
+        <div>
+          <span class="eyebrow">KATALOQ</span>
+          <h2 id="catalogTitle">Bütün Məhsullar</h2>
+          <p class="catalog-subtitle" id="catalogSummaryText">
+          </p>
+        </div>
+
+        <div class="filter-controls">
+          <select id="sortSelect" aria-label="Sıralama">
+            <option value="featured">Sıralama: Populyar</option>
+            <option value="discount-desc">Endirim: Ən yüksək</option>
+            <option value="price-asc">Qiymət: Ucuzdan bahaya</option>
+            <option value="price-desc">Qiymət: Bahadan ucuza</option>
+            <option value="rating-desc">Reytinq: Ən yüksək</option>
+          </select>
+
+          <select id="priceFilterSelect" aria-label="Qiymət aralığı">
+            <option value="all">Bütün qiymətlər</option>
+            <option value="0-25">25 ₼-dək</option>
+            <option value="25-75">25 ₼ – 75 ₼</option>
+            <option value="75-200">75 ₼ – 200 ₼</option>
+            <option value="200-99999">200 ₼ və yuxarı</option>
+          </select>
+
+          <label class="checkbox-pill">
+            <input type="checkbox" id="onlyDiscountCheck" />
+            <span>Yalnız endirimli</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Məhsul Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- Səhifələmə -->
+      <div class="pagination-bar" id="paginationBar"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>temuyol</strong> — yalnız Azərbaycan daxilində satış: yerli mağazalar, poçta və qapıya çatdırılma.
+      </div>
+      <div class="footer-note">Veb 1 Komanda Layihəsi · HTML + CSS + JavaScript</div>
+      <div class="footer-credit">
+        Fotolar: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> və
+        <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
+        (müəllif və lisenziya hər fotonun linkindədir)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Qeydiyyat Modalı: alıcı və mağaza -->
+  <div class="modal-backdrop" id="regModal">
+    <div class="modal-card reg-card" role="dialog" aria-label="Qeydiyyat">
+      <button type="button" class="modal-close" data-close-modal="regModal" aria-label="Bağla">✕</button>
+
+      <aside class="reg-aside">
+        <div class="reg-kind" role="tablist">
+          <button type="button" role="tab" data-reg-kind="buyer">Alıcı</button>
+          <button type="button" role="tab" data-reg-kind="seller">Mağaza</button>
+        </div>
+        <div data-reg-panel="buyer">
+          <h2>Bir dəfə yaz, rahat sifariş ver</h2>
+          <ol class="reg-steps" data-steps-for="buyerForm">
+            <li>Şəxsi məlumat</li>
+            <li>Şəxsiyyət vəsiqəsi</li>
+            <li>Ünvan və poçt</li>
+            <li>Bank kartı</li>
+          </ol>
+        </div>
+        <div data-reg-panel="seller" hidden>
+          <h2>Mağazanı aç, bütün Azərbaycana sat</h2>
+          <ol class="reg-steps" data-steps-for="sellerForm">
+            <li>Mağaza haqqında</li>
+            <li>Sahib və VÖEN</li>
+            <li>Ünvan və ödəniş</li>
+          </ol>
+        </div>
+        <div class="carpet-band" aria-hidden="true"></div>
+      </aside>
+
+      <!-- ALICI -->
+      <form id="buyerForm" class="reg-form" data-reg-panel="buyer" data-finish="Qeydiyyatı bitir" novalidate>
+        <div data-step>
+          <h3>Şəxsi məlumat</h3>
+          <div class="form-row-2">
+            <div class="form-group"><label for="bFirst">Ad</label><input id="bFirst" type="text" autocomplete="given-name" placeholder="Aysel" /></div>
+            <div class="form-group"><label for="bLast">Soyad</label><input id="bLast" type="text" autocomplete="family-name" placeholder="Məmmədova" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="bFather">Ata adı</label><input id="bFather" type="text" placeholder="Elçin" /></div>
+            <div class="form-group"><label for="bBirth">Doğum tarixi</label><input id="bBirth" type="date" autocomplete="bday" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="bGender">Cins</label>
+              <select id="bGender"><option>Qadın</option><option>Kişi</option></select></div>
+            <div class="form-group"><label for="bPhone">Mobil nömrə</label>
+              <div class="phone-field"><span>+994</span>
+                <select id="bOperator" aria-label="Operator kodu"><option>50</option><option>51</option><option>10</option><option>55</option><option>99</option><option>70</option><option>77</option><option>60</option></select>
+                <input id="bPhone" type="tel" inputmode="numeric" placeholder="123 45 67" /></div></div>
+          </div>
+          <div class="form-group"><label for="bEmail">E-poçt</label><input id="bEmail" type="email" autocomplete="email" placeholder="ad@mail.az" /></div>
+        </div>
+
+        <div data-step hidden>
+          <h3>Şəxsiyyət vəsiqəsi</h3>
+          <div class="form-row-2">
+            <div class="form-group"><label for="bDocType">Seriya</label>
+              <select id="bDocType"><option value="AA">AA (yeni vəsiqə)</option><option value="AZE">AZE (köhnə vəsiqə)</option></select></div>
+            <div class="form-group"><label for="bSerial">Vəsiqə nömrəsi</label><input id="bSerial" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="1234567" /></div>
+          </div>
+          <div class="form-group"><label for="bFin">FİN kod</label><input id="bFin" type="text" maxlength="7" autocomplete="off" placeholder="7A8B9C1" /></div>
+          <p class="reg-note">Poçt bağlamanı vəsiqə ilə təhvil verir. Saytda FİN və vəsiqə nömrəsinin yalnız son 2 simvolu saxlanılır.</p>
+        </div>
+
+        <div data-step hidden>
+          <h3>Ünvan və poçt</h3>
+          <div class="form-row-2">
+            <div class="form-group"><label for="bRegion">Şəhər və ya rayon</label><select id="bRegion"></select></div>
+            <div class="form-group"><label for="bSettlement">Qəsəbə və ya kənd (varsa)</label><input id="bSettlement" type="text" placeholder="Bakıxanov qəs." /></div>
+          </div>
+          <div class="form-group"><label for="bStreet">Küçə və ya prospekt</label><input id="bStreet" type="text" autocomplete="address-line1" placeholder="Şərifzadə küçəsi" /></div>
+          <div class="form-row-3">
+            <div class="form-group"><label for="bBuilding">Bina / ev</label><input id="bBuilding" type="text" placeholder="142" /></div>
+            <div class="form-group"><label for="bFlat">Mənzil</label><input id="bFlat" type="text" placeholder="24" /></div>
+            <div class="form-group"><label for="bPostcode">Poçt indeksi</label><input id="bPostcode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1138" /></div>
+          </div>
+          <div class="form-group"><label for="bOffice">Bağlamanı götürəcəyin poçt</label><select id="bOffice"></select></div>
+          <div class="office-hint" id="bOfficeHint" aria-live="polite"></div>
+        </div>
+
+        <div data-step hidden>
+          <h3>Bank kartı</h3>
+          <div id="bCardBox">
+            <div class="card-preview" aria-hidden="true">
+              <span id="cardPreviewBrand">Kart</span>
+              <strong id="cardPreviewNo">•••• •••• •••• ••••</strong>
+              <div><span id="cardPreviewName">AD SOYAD</span><span id="cardPreviewExp">AY/İL</span></div>
+            </div>
+            <div class="form-group"><label for="bCardNo">Kart nömrəsi</label><input id="bCardNo" type="text" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" /></div>
+            <div class="form-group"><label for="bCardName">Kartın üstündəki ad</label><input id="bCardName" type="text" autocomplete="off" placeholder="AYSEL MAMMADOVA" /></div>
+            <div class="form-row-2">
+              <div class="form-group"><label for="bCardExp">Bitmə tarixi</label><input id="bCardExp" type="text" inputmode="numeric" autocomplete="off" placeholder="08/29" /></div>
+              <div class="form-group"><label for="bCardCvv">CVV</label><input id="bCardCvv" type="password" inputmode="numeric" autocomplete="off" placeholder="•••" /></div>
+            </div>
+            <p class="reg-note">Bu sayt dərs layihəsidir, pul çıxılmır. Real kart yazma, sınaq üçün 4111 1111 1111 1111 işlət.</p>
+          </div>
+          <label class="check-line"><input type="checkbox" id="bNoCard" /> Kart əlavə etmirəm, poçtda ödəyəcəyəm</label>
+          <label class="check-line"><input type="checkbox" data-agree /> Məlumatlarımın çatdırılma üçün istifadəsinə razıyam</label>
+        </div>
+
+        <div class="reg-actions">
+          <button type="button" class="btn btn-secondary" data-back>Geri</button>
+          <button type="submit" class="btn btn-primary" data-next>Davam et</button>
+        </div>
+      </form>
+
+      <!-- MAĞAZA -->
+      <form id="sellerForm" class="reg-form" data-reg-panel="seller" data-finish="Mağazanı aç" novalidate hidden>
+        <div data-step>
+          <h3>Mağaza haqqında</h3>
+          <div class="form-group"><label for="sName">Mağazanın adı</label><input id="sName" type="text" maxlength="40" placeholder="Buta Geyim" /></div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="sKind">Fəaliyyət növü</label><select id="sKind"><option>Fərdi sahibkar</option><option>MMC</option><option>QSC / ASC</option></select></div>
+            <div class="form-group"><label for="sCategory">Əsas kateqoriya</label><select id="sCategory"></select></div>
+          </div>
+          <div class="form-group"><label for="sAbout">Nə satırsan?</label><textarea id="sAbout" rows="3" maxlength="300" placeholder="Məs: Şəkidə əl ilə toxunan kəlağayı və şərflər"></textarea></div>
+        </div>
+        <div data-step hidden>
+          <h3>Sahib və VÖEN</h3>
+          <div class="form-group"><label for="sOwner">Sahibin və ya direktorun adı, soyadı</label><input id="sOwner" type="text" placeholder="Elvin Həsənov" /></div>
+          <div class="form-group"><label for="sVoen">VÖEN</label><input id="sVoen" type="text" inputmode="numeric" maxlength="10" placeholder="10 rəqəm" /></div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="sPhone">Əlaqə nömrəsi</label>
+              <div class="phone-field"><span>+994</span>
+                <select id="sOperator" aria-label="Operator kodu"><option>50</option><option>51</option><option>10</option><option>55</option><option>99</option><option>70</option><option>77</option><option>60</option><option>12</option></select>
+                <input id="sPhone" type="tel" inputmode="numeric" placeholder="123 45 67" /></div></div>
+            <div class="form-group"><label for="sEmail">E-poçt</label><input id="sEmail" type="email" placeholder="magaza@mail.az" /></div>
+          </div>
+        </div>
+        <div data-step hidden>
+          <h3>Ünvan və ödəniş</h3>
+          <div class="form-row-2">
+            <div class="form-group"><label for="sRegion">Şəhər və ya rayon</label><select id="sRegion"></select></div>
+            <div class="form-group"><label for="sStreet">Mağaza və ya anbar ünvanı</label><input id="sStreet" type="text" placeholder="M.F.Axundzadə pr. 12" /></div>
+          </div>
+          <div class="form-group"><label for="sIban">IBAN (satış pulları bura köçürülür)</label><input id="sIban" type="text" maxlength="35" autocomplete="off" placeholder="AZ00 AAAA 0000 0000 0000 0000 0000" /></div>
+          <p class="reg-note">IBAN-ın yalnız son 4 simvolu saxlanılır. Sınaq üçün: AZ21 NABZ 0000 0000 1370 1000 1944</p>
+          <label class="check-line"><input type="checkbox" data-agree /> Məhsulların həqiqi və satışının qanuni olduğunu təsdiqləyirəm</label>
+        </div>
+        <div class="reg-actions">
+          <button type="button" class="btn btn-secondary" data-back>Geri</button>
+          <button type="submit" class="btn btn-primary" data-next>Davam et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mağazam Modalı -->
+  <div class="modal-backdrop" id="shopModal">
+    <div class="modal-card modal-xl" role="dialog" aria-label="Mağazam">
+      <button type="button" class="modal-close" data-close-modal="shopModal" aria-label="Bağla">✕</button>
+      <div class="modal-header-block">
+        <h2 id="shopTitle"></h2>
+        <p class="settings-note" id="shopInfo"></p>
+        <button type="button" class="link-btn" id="editShopBtn">Mağaza məlumatlarını dəyiş</button>
+      </div>
+      <div class="shop-grid">
+        <form id="productForm" class="form-section" novalidate>
+          <h3>Yeni məhsul</h3>
+          <div class="form-group"><label for="pTitle">Məhsulun adı</label><input id="pTitle" type="text" maxlength="70" placeholder="İpək kəlağayı" /></div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="pCategory">Kateqoriya</label><select id="pCategory"></select></div>
+            <div class="form-group"><label for="pStock">Stokda neçə ədəd</label><input id="pStock" type="number" min="1" step="1" placeholder="10" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="pPrice">Qiymət (₼)</label><input id="pPrice" type="number" min="0.1" step="0.01" placeholder="45" /></div>
+            <div class="form-group"><label for="pOldPrice">Endirimdən əvvəl (istəsən)</label><input id="pOldPrice" type="number" min="0" step="0.01" placeholder="60" /></div>
+          </div>
+          <div class="form-group"><label for="pAbout">Təsvir</label><textarea id="pAbout" rows="2" maxlength="400" placeholder="Material, ölçü, rəng..."></textarea></div>
+          <div class="form-group"><label for="pImage">Məhsulun şəkli</label><input id="pImage" type="file" accept="image/*" /></div>
+          <button type="submit" class="btn btn-primary btn-block">Satışa çıxar</button>
+        </form>
+        <div class="shop-list" id="shopList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Şəkil Ayarları Modalı -->
+  <div class="modal-backdrop" id="imageSettingsModal" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="imageSettingsModal">✕</button>
+      <div class="modal-header-block">
+        <span class="eyebrow">ŞƏKİL AYARLARI</span>
+        <h2>Foto və AI açarları</h2>
+        <p class="settings-note">
+          Açar olmadan da sayt hazır seçilmiş real fotolarla işləyir. Açarlar yalnız bu brauzerdə saxlanılır.
+        </p>
+      </div>
+      <form id="imageSettingsForm">
+        <div class="form-group">
+          <label for="pexelsKeyInput">Pexels açarı (pulsuz): hər məhsula fərqli real foto</label>
+          <input type="password" id="pexelsKeyInput" autocomplete="off" placeholder="Pexels API key" />
+          <small class="settings-note">
+            Götürmək üçün: <a href="https://www.pexels.com/api/" target="_blank" rel="noopener">pexels.com/api</a>
+          </small>
+        </div>
+        <div class="form-group">
+          <label for="aiKeyInput">Pollinations açarı: AI ilə şəkil çəkmək</label>
+          <input type="password" id="aiKeyInput" autocomplete="off" placeholder="sk_..." />
+          <small class="settings-note">
+            Götürmək üçün: <a href="https://enter.pollinations.ai/keys" target="_blank" rel="noopener">enter.pollinations.ai</a>
+          </small>
+        </div>
+        <div class="settings-actions">
+          <button type="submit" class="btn btn-primary">Yadda saxla</button>
+          <button type="button" class="btn btn-secondary" id="clearImageKeysBtn">Açarları sil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Məhsul Detalları Modalı -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" data-close-modal="productModal">✕</button>
+      <div class="product-detail-layout" id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Səbət Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" aria-hidden="true">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3>Səbətim</h3>
+          <p id="cartDrawerSubtitle">0 məhsul seçilib</p>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="cartDrawer">✕</button>
+      </div>
+
+      <div class="drawer-body" id="cartItemsContainer"></div>
+
+      <div class="drawer-footer">
+        <div class="promo-box">
+          <input type="text" id="promoCodeInput" placeholder="Promo kod (məs: TEMUYOL50)" />
+          <button type="button" class="btn btn-secondary btn-sm" id="applyPromoBtn">Tətbiq et</button>
+        </div>
+        <p class="promo-feedback" id="promoFeedback"></p>
+
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>Məhsulların cəmi:</span>
+            <strong id="cartSubtotalText">0.00 ₼</strong>
+          </div>
+          <div class="summary-row">
+            <span>Endirim:</span>
+            <strong class="discount-text" id="cartDiscountText">-0.00 ₼</strong>
+          </div>
+          <div class="summary-row">
+            <span>Poçt / Kuryer çatdırılması:</span>
+            <strong id="cartShippingText">0.00 ₼</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>Yekun məbləğ:</span>
+            <strong id="cartGrandTotalText">0.00 ₼</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="proceedToCheckoutBtn">
+          Ödənişə keç və Poçt seç
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Sevimlilər Drawer -->
+  <div class="drawer-backdrop" id="favoritesDrawer" aria-hidden="true">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3>Sevimli Məhsullar</h3>
+          <p>Bəyəndiyiniz məhsulları buradan səbətə ata bilərsiniz</p>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="favoritesDrawer">✕</button>
+      </div>
+      <div class="drawer-body" id="favoritesItemsContainer"></div>
+    </aside>
+  </div>
+
+  <!-- Ödəniş və Ünvana Ən Yaxın Poçt Modalı -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card modal-xl">
+      <button type="button" class="modal-close" data-close-modal="checkoutModal">✕</button>
+      <div class="modal-header-block">
+        <span class="eyebrow">RƏSMİLƏŞDİRMƏ &amp; POÇT MARŞRUTU</span>
+        <h2>Ödəniş Forması və Ünvana Ən Yaxın Poçt</h2>
+      </div>
+
+      <form class="checkout-grid" id="checkoutForm">
+        <div class="checkout-left">
+          <div class="form-section">
+            <h3>1. Çatdırılma Ünvanı</h3>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="customerName">Ad və Soyad *</label>
+                <input type="text" id="customerName" placeholder="Ad və Soyadınızı yazın" required />
+              </div>
+              <div class="form-group">
+                <label for="customerPhone">Telefon *</label>
+                <input type="tel" id="customerPhone" placeholder="+994 50 000 00 00" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="citySelect">Şəhər / Rayonu Seçin *</label>
+                <select id="citySelect"></select>
+              </div>
+              <div class="form-group">
+                <label for="deliveryTypeSelect">Göndəriş üsulu</label>
+                <select id="deliveryTypeSelect">
+                  <option value="nearest-post">Poçt şöbəsinə (120 ₼-dən pulsuz)</option>
+                  <option value="courier-door">Kuryer ilə qapıya (+2 ₼)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="streetAddress">Küçə, bina, mənzil və ya orientir *</label>
+              <input
+                type="text"
+                id="streetAddress"
+                placeholder="Məs: Şərifzadə küç. 142, bina 18, mənzil 24 (İnşaatçılar metrosu yaxınlığı)"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="checkoutOffice">Bağlamanı götürəcəyin poçt</label>
+              <select id="checkoutOffice"></select>
+            </div>
+
+            <div class="nearest-post-card" id="nearestPostCard">
+              <div class="post-badge">SEÇİLMİŞ POÇT</div>
+              <h4 id="nearestPostName"></h4>
+              <p id="nearestPostAddress"></p>
+              <span class="post-eta" id="nearestPostEta"></span>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>2. Ödəniş Forması</h3>
+            <div class="payment-methods">
+              <label class="payment-option active">
+                <input type="radio" name="paymentMethod" value="card" checked />
+                <span>💳 Bank Kartı (Visa / Mastercard)</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="cash-post" />
+                <span>📮 Poçtda / Kuryerdə Nağd və ya Kartla</span>
+              </label>
+            </div>
+
+            <div class="saved-card" id="savedCardBox" hidden>
+              <label class="check-line"><input type="checkbox" id="useSavedCard" checked /> <span id="savedCardText"></span></label>
+            </div>
+            <div class="card-fields" id="cardFieldsBox">
+              <div class="form-group">
+                <label for="cardNumber">Kart nömrəsi</label>
+                <input type="text" id="cardNumber" maxlength="19" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="off" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cardExpiry">Bitmə tarixi</label>
+                  <input type="text" id="cardExpiry" maxlength="5" placeholder="08/29" />
+                </div>
+                <div class="form-group">
+                  <label for="cardCvv">CVV / CVC</label>
+                  <input type="password" id="cardCvv" maxlength="4" placeholder="123" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-right">
+          <div class="checkout-summary-box">
+            <h3>Sifariş Xülasəsi</h3>
+            <div class="checkout-items-list" id="checkoutItemsList"></div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Məhsullar:</span>
+                <strong id="checkoutSubtotal">0.00 ₼</strong>
+              </div>
+              <div class="summary-row">
+                <span>Endirim:</span>
+                <strong class="discount-text" id="checkoutDiscount">-0.00 ₼</strong>
+              </div>
+              <div class="summary-row">
+                <span>Çatdırılma:</span>
+                <strong id="checkoutShipping">0.00 ₼</strong>
+              </div>
+              <div class="summary-row total-row">
+                <span>Ödəniləcək məbləğ:</span>
+                <strong id="checkoutTotal">0.00 ₼</strong>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Sifarişi Təsdiqlə və Kuryerə Ver
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sifarişlər və Canlı Kuryer İzləmə Modalı -->
+  <div class="modal-backdrop" id="ordersModal" aria-hidden="true">
+    <div class="modal-card modal-xl">
+      <button type="button" class="modal-close" data-close-modal="ordersModal">✕</button>
+      <div class="modal-header-block">
+        <span class="eyebrow">SİFARİŞ MƏLUMATLARI &amp; KURİYER İZLƏMƏ</span>
+        <h2>Sifarişlərim, Poçt Məntəqəsi və Kuryer Təhvil Vaxtı</h2>
+      </div>
+      <div class="orders-list" id="ordersListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Bildiriş -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
